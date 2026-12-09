@@ -10,6 +10,10 @@ Optional:
     - force_destroy
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc (block):
         - vpc_id (required)
         - vpc_region (optional)
@@ -23,6 +27,11 @@ EOT
     force_destroy               = optional(bool)
     tags                        = optional(map(string))
     tags_all                    = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     vpc = optional(list(object({
       vpc_id     = string
       vpc_region = optional(string)
